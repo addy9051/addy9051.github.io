@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>addy9051 · GitHub Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #05091a;
+    --surface: #0b1228;
+    --card: #0f1930;
+    --card-hover: #131f3a;
+    --border: rgba(255,255,255,0.06);
+    --border-hover: rgba(0,229,180,0.25);
+    --accent: #00e5b4;
+    --accent-dim: rgba(0,229,180,0.12);
+    --accent2: #7c6df5;
+    --text: #dde4f0;
+    --text-muted: #6b7a99;
+    --text-dim: #3d4a65;
+    --font-heading: 'Syne', sans-serif;
+    --font-body: 'Manrope', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── NOISE GRAIN ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* ── GLOW ORBS ── */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb-1 { width: 600px; height: 600px; background: rgba(0,229,180,0.06); top: -200px; left: -100px; }
+  .orb-2 { width: 500px; height: 500px; background: rgba(124,109,245,0.07); bottom: 0; right: -100px; }
+
+  /* ── LAYOUT ── */
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(20px);
+    background: rgba(5,9,26,0.75);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem; max-width: 1120px; margin: 0 auto;
+  }
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: 13px; color: var(--accent); letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a {
+    font-size: 13px; color: var(--text-muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 5rem 0 4rem;
+    display: flex; align-items: flex-start; gap: 3rem;
+  }
+  .hero-avatar {
+    width: 96px; height: 96px; border-radius: 50%;
+    border: 2px solid var(--border-hover);
+    flex-shrink: 0;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-content { flex: 1; }
+  .hero-eyebrow {
+    font-family: var(--font-mono); font-size: 12px; color: var(--accent);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.6s 0.05s ease both;
+  }
+  .hero-name {
+    font-family: var(--font-heading); font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 800; line-height: 1.1; color: #fff;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-bio {
+    margin-top: 0.75rem; color: var(--text-muted); max-width: 560px;
+    animation: fadeUp 0.6s 0.15s ease both;
+  }
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 1.75rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: var(--font-heading); font-size: 1.75rem; font-weight: 800;
+    color: #fff; line-height: 1;
+  }
+  .stat-label { font-size: 11px; color: var(--text-muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .stat-sep { width: 1px; background: var(--border); align-self: stretch; }
+  .hero-links {
+    display: flex; gap: 0.75rem; margin-top: 1.5rem;
+    animation: fadeUp 0.6s 0.25s ease both;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 0.5rem 1.1rem; border-radius: 8px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    text-decoration: none; transition: all 0.2s;
+    border: none;
+  }
+  .btn-primary { background: var(--accent); color: #05091a; }
+  .btn-primary:hover { background: #00ffcc; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--border-hover); color: var(--accent); }
+
+  /* ── CONTROLS ── */
+  .controls {
+    display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;
+    align-items: center;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .search-wrap {
+    position: relative; flex: 1; min-width: 200px;
+  }
+  .search-icon {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    color: var(--text-dim); font-size: 15px; pointer-events: none;
+  }
+  .search-input {
+    width: 100%; padding: 0.55rem 0.75rem 0.55rem 2.25rem;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text); font-family: var(--font-body);
+    font-size: 13px; outline: none; transition: border 0.2s;
+  }
+  .search-input::placeholder { color: var(--text-dim); }
+  .search-input:focus { border-color: var(--border-hover); }
+  .sort-select {
+    padding: 0.55rem 0.75rem; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 8px; color: var(--text);
+    font-family: var(--font-body); font-size: 13px; outline: none;
+    cursor: pointer; transition: border 0.2s;
+  }
+  .sort-select:focus { border-color: var(--border-hover); }
+
+  /* ── FILTER CHIPS ── */
+  .filter-chips {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem;
+    animation: fadeUp 0.6s 0.35s ease both;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 500; cursor: pointer;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--text-muted); transition: all 0.2s;
+    font-family: var(--font-body);
+  }
+  .chip:hover { border-color: var(--border-hover); color: var(--accent); }
+  .chip.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+  .chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .chip-count {
+    font-family: var(--font-mono); font-size: 10px;
+    background: rgba(255,255,255,0.06); padding: 1px 5px;
+    border-radius: 10px; color: var(--text-dim);
+  }
+
+  /* ── REPO GRID ── */
+  .section-header {
+    display: flex; align-items: baseline; gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    animation: fadeUp 0.6s 0.35s ease both;
+  }
+  .section-title {
+    font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: #fff;
+  }
+  .section-count {
+    font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);
+  }
+
+  .repo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1rem;
+  }
+
+  /* ── REPO CARD ── */
+  .repo-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem;
+    display: flex; flex-direction: column; gap: 0.75rem;
+    text-decoration: none; color: inherit;
+    transition: all 0.25s;
+    animation: fadeUp 0.5s ease both;
+    position: relative; overflow: hidden;
+  }
+  .repo-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,229,180,0.03) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .repo-card:hover {
+    border-color: var(--border-hover);
+    background: var(--card-hover);
+    transform: translateY(-2px);
+  }
+  .repo-card:hover::before { opacity: 1; }
+
+  .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
+  .repo-name {
+    font-family: var(--font-heading); font-weight: 700; font-size: 14px;
+    color: var(--accent); word-break: break-word;
+  }
+  .repo-fork-badge {
+    font-family: var(--font-mono); font-size: 10px; color: var(--text-dim);
+    border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px;
+    flex-shrink: 0; margin-top: 2px;
+  }
+
+  .repo-desc {
+    font-size: 12.5px; color: var(--text-muted); line-height: 1.55;
+    display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden;
+    flex: 1;
+  }
+  .repo-desc.empty { font-style: italic; color: var(--text-dim); }
+
+  .card-topics { display: flex; gap: 4px; flex-wrap: wrap; }
+  .topic-pill {
+    font-size: 10px; font-family: var(--font-mono);
+    background: rgba(124,109,245,0.1); color: #a79ff5;
+    border: 1px solid rgba(124,109,245,0.2);
+    padding: 2px 7px; border-radius: 20px;
+  }
+
+  .card-meta { display: flex; align-items: center; gap: 1rem; margin-top: auto; }
+  .lang-tag { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--text-muted); }
+  .lang-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .meta-stat { display: flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono); }
+  .meta-stat svg { opacity: 0.6; }
+  .card-date { font-size: 11px; color: var(--text-dim); margin-left: auto; font-family: var(--font-mono); }
+
+  /* ── LOADING / EMPTY / ERROR ── */
+  .state-box {
+    grid-column: 1 / -1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 4rem 2rem;
+    color: var(--text-muted); gap: 1rem; text-align: center;
+  }
+  .spinner {
+    width: 36px; height: 36px; border: 2px solid var(--border);
+    border-top-color: var(--accent); border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 5rem; border-top: 1px solid var(--border);
+    padding: 2rem 0; text-align: center;
+  }
+  .footer-text {
+    font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);
+  }
+  .footer-text span { color: var(--accent); }
+
+  /* ── SKILL BADGES ── */
+  .skills-section { margin: 3rem 0 2.5rem; animation: fadeUp 0.6s 0.25s ease both; }
+  .skills-title {
+    font-family: var(--font-heading); font-size: 0.8rem; font-weight: 600;
+    color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .skill-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .skill-badge {
+    font-size: 11px; font-family: var(--font-mono);
+    padding: 3px 10px; border-radius: 5px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .hero { flex-direction: column; gap: 1.5rem; padding: 3rem 0 2.5rem; }
+    .hero-avatar { width: 72px; height: 72px; }
+    .hero-stats { gap: 1.25rem; }
+    .stat-num { font-size: 1.4rem; }
+    nav .inner { padding: 0.75rem 1.25rem; }
+    .nav-links { display: none; }
+    .wrap { padding: 0 1.25rem; }
+    .repo-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<nav>
+  <div class="inner">
+    <span class="nav-logo">~/addy9051</span>
+    <div class="nav-links">
+      <a href="#repos">Repositories</a>
+      <a href="https://github.com/addy9051" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <img class="hero-avatar" id="avatar" src="https://avatars.githubusercontent.com/u/120319914?v=4" alt="addy9051 avatar">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Open to opportunities</p>
+      <h1 class="hero-name">addy<span>9051</span></h1>
+      <p class="hero-bio" id="bio">Building AI/ML systems, cloud-native apps, and data pipelines.</p>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num" id="stat-repos">—</div>
+          <div class="stat-label">Repositories</div>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+          <div class="stat-num" id="stat-stars">—</div>
+          <div class="stat-label">Total Stars</div>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+          <div class="stat-num" id="stat-langs">—</div>
+          <div class="stat-label">Languages</div>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+          <div class="stat-num" id="stat-followers">—</div>
+          <div class="stat-label">Followers</div>
+        </div>
+      </div>
+
+      <div class="hero-links">
+        <a class="btn btn-primary" href="https://github.com/addy9051" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          GitHub Profile
+        </a>
+        <a class="btn btn-ghost" href="mailto:addy9051@github.com">Contact</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <div class="skills-section" id="skills-section" style="display:none;">
+    <div class="skills-title">Tech Stack</div>
+    <div class="skill-badges" id="skill-badges"></div>
+  </div>
+
+  <!-- REPOS -->
+  <section id="repos">
+    <div class="controls">
+      <div class="search-wrap">
+        <svg class="search-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input class="search-input" type="text" id="search" placeholder="Search repositories…">
+      </div>
+      <select class="sort-select" id="sort">
+        <option value="updated">Recently Updated</option>
+        <option value="stars">Most Stars</option>
+        <option value="name">Name A–Z</option>
+        <option value="forks">Most Forks</option>
+      </select>
+    </div>
+
+    <div class="filter-chips" id="filter-chips">
+      <button class="chip active" data-lang="all">
+        All <span class="chip-count" id="chip-count-all">0</span>
+      </button>
+    </div>
+
+    <div class="section-header">
+      <h2 class="section-title">Repositories</h2>
+      <span class="section-count" id="visible-count"></span>
+    </div>
+
+    <div class="repo-grid" id="repo-grid">
+      <div class="state-box">
+        <div class="spinner"></div>
+        <p style="font-family:'DM Mono',monospace;font-size:13px;">Fetching repositories…</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-text">
+    Built with <span>♥</span> · Powered by the GitHub API · Portfolio of <span>addy9051</span>
+  </div>
+</footer>
+
+<script>
+const LANG_COLORS = {
+  'Python':'#3572A5','JavaScript':'#f1e05a','TypeScript':'#3178c6',
+  'Jupyter Notebook':'#DA5B0B','PowerShell':'#012456','HTML':'#e34c26',
+  'CSS':'#563d7c','Java':'#b07219','Go':'#00ADD8','Rust':'#dea584',
+  'C++':'#f34b7d','C':'#555555','Shell':'#89e051','Ruby':'#701516',
+  'Swift':'#F05138','Kotlin':'#A97BFF','R':'#198CE7','MATLAB':'#e16737',
+  'Dockerfile':'#384d54','YAML':'#cb171e','Vue':'#41b883','Svelte':'#ff3e00',
+  'Scala':'#c22d40','PHP':'#4F5D95','Dart':'#00B4AB','Elixir':'#6e4a7e',
+  'HCL':'#844FBA','Makefile':'#427819','Lua':'#000080','Perl':'#0298c3',
+  'Assembly':'#6E4C13','TeX':'#3D6117','Haskell':'#5e5086','Clojure':'#db5855',
+  'Groovy':'#e69f56','VHDL':'#adb2cb','C#':'#178600','F#':'#b845fc',
+};
+
+function langColor(lang){return LANG_COLORS[lang]||'#888';}
+
+function relativeTime(iso){
+  const diff=Date.now()-new Date(iso);
+  const d=Math.floor(diff/864e5);
+  if(d===0)return'today';
+  if(d===1)return'yesterday';
+  if(d<7)return d+'d ago';
+  if(d<30)return Math.floor(d/7)+'w ago';
+  if(d<365)return Math.floor(d/30)+'mo ago';
+  return Math.floor(d/365)+'y ago';
+}
+
+function makeCard(r, delay){
+  const a=document.createElement('a');
+  a.className='repo-card';
+  a.href=r.html_url;
+  a.target='_blank';
+  a.rel='noopener';
+  a.style.animationDelay=delay+'ms';
+
+  const desc=r.description||'';
+  const lang=r.language||'';
+  const topics=(r.topics||[]).slice(0,3);
+
+  a.innerHTML=`
+    <div class="card-head">
+      <span class="repo-name">${escHtml(r.name)}</span>
+      ${r.fork?'<span class="repo-fork-badge">fork</span>':''}
+    </div>
+    <p class="repo-desc${desc?'':' empty'}">${desc?escHtml(desc):'No description provided'}</p>
+    ${topics.length?`<div class="card-topics">${topics.map(t=>`<span class="topic-pill">${escHtml(t)}</span>`).join('')}</div>`:''}
+    <div class="card-meta">
+      ${lang?`<span class="lang-tag"><span class="lang-dot" style="background:${langColor(lang)}"></span>${escHtml(lang)}</span>`:''}
+      ${r.stargazers_count>0?`
+        <span class="meta-stat">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          ${r.stargazers_count}
+        </span>`:''}
+      ${r.forks_count>0?`
+        <span class="meta-stat">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M18 9a9 9 0 01-9 9"/></svg>
+          ${r.forks_count}
+        </span>`:''}
+      <span class="card-date">${relativeTime(r.pushed_at||r.updated_at)}</span>
+    </div>
+  `;
+  return a;
+}
+
+function escHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+let allRepos=[];
+let activeFilter='all';
+let searchQuery='';
+let sortMode='updated';
+
+function render(){
+  const grid=document.getElementById('repo-grid');
+  grid.innerHTML='';
+
+  let list=allRepos.filter(r=>{
+    const matchLang=activeFilter==='all'||(r.language||'')==activeFilter;
+    const q=searchQuery.toLowerCase();
+    const matchSearch=!q||r.name.toLowerCase().includes(q)||(r.description||'').toLowerCase().includes(q)||(r.topics||[]).some(t=>t.toLowerCase().includes(q));
+    return matchLang&&matchSearch;
+  });
+
+  list.sort((a,b)=>{
+    if(sortMode==='stars')return b.stargazers_count-a.stargazers_count;
+    if(sortMode==='forks')return b.forks_count-a.forks_count;
+    if(sortMode==='name')return a.name.localeCompare(b.name);
+    return new Date(b.pushed_at||b.updated_at)-new Date(a.pushed_at||a.updated_at);
+  });
+
+  document.getElementById('visible-count').textContent=`${list.length} repo${list.length!==1?'s':''}`;
+
+  if(!list.length){
+    grid.innerHTML=`<div class="state-box"><p style="font-family:'DM Mono',monospace;font-size:13px;color:#6b7a99;">No repositories match your filter.</p></div>`;
+    return;
+  }
+
+  list.forEach((r,i)=>{
+    grid.appendChild(makeCard(r, i*35));
+  });
+}
+
+function buildFilters(repos){
+  const langCounts={};
+  repos.forEach(r=>{if(r.language)langCounts[r.language]=(langCounts[r.language]||0)+1;});
+  const chips=document.getElementById('filter-chips');
+  document.getElementById('chip-count-all').textContent=repos.length;
+
+  Object.entries(langCounts).sort((a,b)=>b[1]-a[1]).forEach(([lang,count])=>{
+    const btn=document.createElement('button');
+    btn.className='chip';
+    btn.dataset.lang=lang;
+    btn.innerHTML=`<span class="chip-dot" style="background:${langColor(lang)}"></span>${escHtml(lang)} <span class="chip-count">${count}</span>`;
+    btn.addEventListener('click',()=>{
+      activeFilter=lang;
+      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    });
+    chips.appendChild(btn);
+  });
+
+  document.querySelector('[data-lang="all"]').addEventListener('click',()=>{
+    activeFilter='all';
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    document.querySelector('[data-lang="all"]').classList.add('active');
+    render();
+  });
+}
+
+function buildSkillBadges(repos){
+  const langSet={};
+  repos.forEach(r=>{if(r.language)langSet[r.language]=(langSet[r.language]||0)+1;});
+  const sorted=Object.entries(langSet).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const section=document.getElementById('skills-section');
+  const container=document.getElementById('skill-badges');
+  sorted.forEach(([lang])=>{
+    const badge=document.createElement('span');
+    badge.className='skill-badge';
+    const c=langColor(lang);
+    badge.style.borderColor=c+'55';
+    badge.style.color=c;
+    badge.style.background=c+'11';
+    badge.textContent=lang;
+    container.appendChild(badge);
+  });
+  section.style.display='';
+}
+
+async function loadUser(){
+  try{
+    const r=await fetch('https://api.github.com/users/addy9051');
+    if(!r.ok)return;
+    const u=await r.json();
+    if(u.bio)document.getElementById('bio').textContent=u.bio;
+    if(u.avatar_url)document.getElementById('avatar').src=u.avatar_url;
+    document.getElementById('stat-followers').textContent=u.followers??'—';
+  }catch(e){}
+}
+
+async function loadRepos(){
+  const grid=document.getElementById('repo-grid');
+  try{
+    let page=1, repos=[];
+    while(true){
+      const r=await fetch(`https://api.github.com/users/addy9051/repos?per_page=100&page=${page}&sort=updated`);
+      if(!r.ok)throw new Error('API error '+r.status);
+      const batch=await r.json();
+      if(!batch.length)break;
+      repos=repos.concat(batch);
+      if(batch.length<100)break;
+      page++;
+    }
+
+    allRepos=repos;
+
+    const totalStars=repos.reduce((s,r)=>s+r.stargazers_count,0);
+    const langs=new Set(repos.map(r=>r.language).filter(Boolean));
+    document.getElementById('stat-repos').textContent=repos.length;
+    document.getElementById('stat-stars').textContent=totalStars;
+    document.getElementById('stat-langs').textContent=langs.size;
+
+    buildFilters(repos);
+    buildSkillBadges(repos);
+
+    document.getElementById('search').addEventListener('input',e=>{
+      searchQuery=e.target.value;
+      render();
+    });
+    document.getElementById('sort').addEventListener('change',e=>{
+      sortMode=e.target.value;
+      render();
+    });
+
+    render();
+  }catch(err){
+    grid.innerHTML=`<div class="state-box">
+      <p style="font-family:'DM Mono',monospace;font-size:13px;color:#e24b4a;">Failed to load repos.<br>Check your internet connection or try opening in a browser.</p>
+    </div>`;
+  }
+}
+
+loadUser();
+loadRepos();
+</script>
+</body>
+</html>
